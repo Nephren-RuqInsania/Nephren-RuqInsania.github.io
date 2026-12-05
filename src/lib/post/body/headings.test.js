@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Markdown from 'react-markdown'
 import remarkParse from 'remark-parse'
 import { unified } from 'unified'
 import { markdownSyntaxPlugins } from '../../markdown/syntax.js'
@@ -47,6 +50,30 @@ test('headings receive unique anchors, even when a generated suffix is already i
     'section-install', 'section-install-2', 'section-install-3', 'section', 'section-2',
   ])
   assert.deepEqual(getArticleHeadings('Only a paragraph.'), [])
+})
+
+test('static article HTML supports GitHub-style fragments without replacing existing anchors', () => {
+  const source = [
+    '# Install',
+    '## 3.2 同源特性的探讨',
+    '[跳转](#32-同源特性的探讨) 或 [同一节][section]',
+    '[section]: #32-同源特性的探讨',
+    '## Install',
+    '## Section Install',
+    '## Main Content',
+    '## user-content-fn-note',
+  ].join('\n\n')
+  const html = renderToStaticMarkup(createElement(Markdown, {
+    remarkPlugins: [...markdownSyntaxPlugins, remarkArticleAnchors],
+    children: source,
+  }))
+  const fragment = '32-同源特性的探讨'
+  assert.equal([...html.matchAll(/href="#([^"]+)"/g)]
+    .filter(([, href]) => decodeURIComponent(href) === fragment).length, 2)
+  assert.match(html, /<h2 id="section-3-2-同源特性的探讨"><span id="32-同源特性的探讨"/)
+  assert.match(html, /<h2 id="section-install"><span id="install-1"/)
+  assert.equal([...html.matchAll(/id="section-install"/g)].length, 1)
+  assert.doesNotMatch(html, /id="(?:main-content|user-content-fn-note)"/)
 })
 
 test('deeper heading duplicates do not change existing H2 and H3 anchors', () => {

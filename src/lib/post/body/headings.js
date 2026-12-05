@@ -1,11 +1,18 @@
+import GithubSlugger from 'github-slugger'
 import { toString } from 'mdast-util-to-string'
 import { markdownParser } from '../../markdown/syntax.js'
+
+const pageIds = ['blog-appearance', 'main-content', 'theme-follow-help']
+
+function headingTitle(node) {
+  return toString(node, { includeHtml: false }).trim()
+}
 
 function articleHeadings(tree) {
   const headings = tree.children.flatMap((node) => {
     if (node.type !== 'heading' || node.depth < 2) return []
 
-    const title = toString(node, { includeHtml: false }).trim()
+    const title = headingTitle(node)
     return title ? [{ node, title, depth: node.depth }] : []
   })
 
@@ -47,9 +54,30 @@ export function nestArticleHeadings(headings) {
 
 export function remarkArticleAnchors() {
   return (tree) => {
-    for (const { node, id } of articleHeadings(tree)) {
+    const headings = articleHeadings(tree)
+    const reservedIds = new Set([...pageIds, ...headings.map(({ id }) => id)])
+    for (const { node, id } of headings) {
       node.data ??= {}
       node.data.hProperties = { ...node.data.hProperties, id }
+    }
+
+    const slugger = new GithubSlugger()
+    // GitHub numbers duplicate slugs in document order, including H1 headings.
+    for (const node of tree.children) {
+      if (node.type !== 'heading') continue
+      const title = headingTitle(node)
+      if (!title) continue
+
+      const alias = slugger.slug(title)
+      if (!alias || reservedIds.has(alias) || alias.startsWith('user-content-')) continue
+
+      node.children.unshift({
+        type: 'headingAnchorAlias',
+        data: {
+          hName: 'span',
+          hProperties: { id: alias, className: ['heading-anchor-alias'], ariaHidden: 'true' },
+        },
+      })
     }
   }
 }
