@@ -17,11 +17,11 @@ function DirectoryLink({ children, href, pathname, prefetch }) {
   )
 }
 
-export default function BlogDirectory({ columns }) {
+export default function BlogDirectory({ columns, className }) {
   const pathname = usePathname()?.replace(/\/?$/, '/')
   return (
-    <nav aria-label="博客目录">
-      <h2 className="panel-label px-3 pt-1 pb-2">博客目录</h2>
+    <nav className={className} aria-label="博客目录">
+      <h2 className="panel-label px-(--item-padding-inline) py-(--item-padding-block)">博客目录</h2>
       <ul className="space-y-1 text-sm">
         <li><DirectoryLink href="/" pathname={pathname}>首页</DirectoryLink></li>
         {columns.map(({ slug, title, posts }) => (

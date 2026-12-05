@@ -1,24 +1,65 @@
 @reference "../../globals.css";
 
+.header {
+  @apply grid;
+  gap: var(--page-gap);
+}
+
+.metadata {
+  @apply grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-y-1.5 border border-blog-border bg-blog-surface/35 text-sm leading-relaxed;
+  column-gap: var(--page-gap);
+  padding: var(--panel-padding);
+  border-radius: var(--panel-radius);
+}
+
+.metadata dt {
+  @apply font-medium text-blog-muted;
+}
+
+.metadata dd {
+  @apply wrap-anywhere;
+}
+
+.sideOutline {
+  @apply sticky hidden min-w-0 self-start border-s border-blog-border md:flex md:flex-col;
+  padding-inline-start: var(--nav-panel-padding-inline);
+  top: calc(var(--site-header-height) + 1.5rem);
+  max-height: calc(100dvh - var(--site-header-height) - 3rem);
+}
+
+.outlineHeading {
+  @apply flex shrink-0 items-center gap-3 after:h-px after:flex-1 after:bg-blog-border;
+  padding-inline: var(--item-padding-inline);
+}
+
+.outlineMark {
+  @apply grid size-8 shrink-0 place-items-center rounded-lg text-blog-link;
+  background: var(--blog-accent-surface);
+}
+
+.outlineScroll {
+  padding-block: var(--item-padding-block);
+}
+
+.mobileOutline {
+  @apply fixed z-20 md:hidden;
+  inset-block-start: calc(var(--site-header-height) + 0.625rem);
+  inset-inline-end: var(--site-gutter);
+}
+
+.mobileOutlinePanel {
+  inset-inline-end: 0;
+  width: min(22rem, calc(100dvw - 2 * var(--site-gutter)));
+  max-height: 50dvh;
+}
+
+.columnLinkWithOutline {
+  @apply max-md:max-w-[calc(100%-7rem)];
+}
+
 .body {
   @apply text-base leading-[1.8] sm:text-lg;
   overflow-wrap: anywhere;
-}
-
-.body > * {
-  margin-block: 0;
-}
-
-.body > * + * {
-  @apply mt-5;
-}
-
-.body > :where(h1, h2, h3, h4, h5, h6):not(:first-child) {
-  @apply mt-8 sm:mt-10;
-}
-
-.body > :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol) {
-  @apply mt-3;
 }
 
 .body :where(h1, h2, h3, h4, h5, h6) {
@@ -34,7 +75,7 @@
 }
 
 .body :where(li + li, blockquote p + p) {
-  @apply mt-1;
+  margin-block-start: 0.25rem;
 }
 
 .body :where(pre) {

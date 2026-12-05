@@ -4,7 +4,7 @@
 
 ## 本地构建与预览
 
-使用 **Node.js 24**；静态预览还需要 **Python 3**。[Dev Container](../.devcontainer/devcontainer.json) 配置了预览端口 `4173`。完整构建需要同时包含站点源码和 `markdown-blog/home.md`，例如 `main` 或基于它创建的开发分支。`dev/site` 不含博客内容，单独检出时可以运行测试，但不能构建整站。
+使用 **Node.js 24**；静态预览还需要 **Python 3**。[Dev Container](../.devcontainer/devcontainer.json) 配置了预览端口 `4173`。`main` 包含正式博客内容；`dev/site` 可以使用 `markdown-blog/` 下的本地样例构建，预览时打开 `/layout-preview/long-reading-preview/` 检查文章页。
 
 在仓库根目录运行：
 

@@ -17,7 +17,8 @@
 
 .code {
   display: block;
-  padding-inline-start: calc(var(--line-number-width) + 1em);
+  padding-inline-start: calc(var(--line-number-width) + 16px);
+  padding-inline-start: round(up, calc(var(--line-number-width) + 16px), 2px);
 }
 
 .lineStart {
@@ -33,7 +34,7 @@
   color: light-dark(#586069, #959da5);
   content: attr(data-line);
   position: absolute;
-  inset-inline-end: 1em;
+  inset-inline-end: 16px;
   inset-block-end: -0.15em;
   inline-size: var(--line-number-width);
   line-height: 1;

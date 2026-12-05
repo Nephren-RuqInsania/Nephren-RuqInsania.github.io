@@ -44,13 +44,11 @@ export default async function BlogPage({ params }) {
   const { home, column, post } = await loadPage(params)
   const recommendedTheme = resolveRecommendedTheme(column?.theme, post?.theme)
 
+  if (post) return <PostPage column={column} post={post} recommendedTheme={recommendedTheme} />
+
   return (
-    <div data-recommended-theme={recommendedTheme}>
-      {post ? <PostPage column={column} post={post} /> : (
-        <div className="page-frame">
-          {home ? <HomePage home={home} /> : <ColumnPage column={column} />}
-        </div>
-      )}
+    <div className="page-frame" data-recommended-theme={recommendedTheme}>
+      {home ? <HomePage home={home} /> : <ColumnPage column={column} />}
     </div>
   )
 }

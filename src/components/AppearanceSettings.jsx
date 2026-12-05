@@ -5,7 +5,7 @@ import { appearanceStorageKey, codeThemeOptions, defaultAppearance } from '@/the
 import { themeGroups } from '@/themes/theme-registry'
 import Icon from './Icon'
 
-export default function AppearanceSettings() {
+export default function AppearanceSettings({ className = '' }) {
   const [appearance, setAppearance] = useState(defaultAppearance)
 
   useEffect(() => {
@@ -29,8 +29,7 @@ export default function AppearanceSettings() {
   }
 
   return (
-    <div className="grid gap-4 p-1 text-sm">
-      <h2 className="panel-label">外观偏好</h2>
+    <div className={`grid gap-4 text-sm ${className}`}>
       <div className="grid gap-1">
         <label className="flex min-h-9 cursor-pointer items-center justify-between gap-3 font-medium">
           <span>跟随页面推荐</span>

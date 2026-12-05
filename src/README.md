@@ -25,8 +25,8 @@
 ## 阅读布局与 Markdown
 
 - 阅读布局参考 [Starlight](https://starlight.astro.build/)，按钮和开关参考 [Vercel Geist](https://vercel.com/geist/introduction)，主题下拉参考 [shadcn/ui Native Select](https://ui.shadcn.com/docs/components/native-select)。不引入组件库，保留原生下拉、开关和折叠面板的键盘交互。
-- 顶栏右侧的「外观」面板集中放置主题选项。宽屏在左侧显示博客目录、文章右侧显示本页目录；窄屏时可从顶栏左侧打开博客目录，从文章内展开本页目录。控件圆角、面板和焦点样式在 [`app/globals.css`](app/globals.css) 统一维护。
-- [`lib/post/body/headings.js`](lib/post/body/headings.js) 从文章正文的顶层标题生成目录和唯一锚点。目录和 Markdown 渲染使用同一套规则；通用的 GFM 管线在 [`lib/markdown/syntax.js`](lib/markdown/syntax.js)。
+- 顶栏右侧的「外观」面板集中放置主题选项。桌面在左侧常驻博客目录、右侧常驻本页目录；平板把博客目录收进顶栏左侧按钮，保留右侧本页目录；手机通过顶栏按钮和右上角悬浮按钮分别打开两个目录。控件圆角、面板和焦点样式在 [`app/globals.css`](app/globals.css) 统一维护。
+- [`lib/post/body/headings.js`](lib/post/body/headings.js) 从文章正文的顶层二至六级标题生成嵌套目录和唯一锚点。目录和 Markdown 渲染使用同一套规则；通用的 GFM 管线在 [`lib/markdown/syntax.js`](lib/markdown/syntax.js)。
 - [`components/MarkdownBody.jsx`](components/MarkdownBody.jsx) 处理 GFM 和正文渲染，原始 HTML 按文本显示。全站字体在 [`app/globals.css`](app/globals.css) 统一设置；正文使用带中文回退的系统无衬线字体，代码和行号使用等宽字体，不下载网络字体。
 
 ## 文章代码高亮
