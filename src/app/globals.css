@@ -345,7 +345,11 @@
     @apply text-xl;
   }
 
-  .markdown :where(h2, h3, h4, h5, h6)[id] {
+  .markdown .heading-anchor-alias {
+    @apply pointer-events-none block size-0;
+  }
+
+  .markdown :where(h2, h3, h4, h5, h6, .heading-anchor-alias)[id] {
     @apply max-md:scroll-mt-14;
   }
 
