@@ -22,28 +22,52 @@
 
 @layer base {
   html {
-    --site-header-height: 4rem;
-    --site-gutter: clamp(1rem, 2.5vw, 2rem);
+    --site-header-height: 64px;
+    --site-gutter: 16px;
+    --page-gap: 14px;
+    --page-section-gap: 24px;
+    --panel-padding: 12px;
+    --control-padding-inline: 12px;
+    --item-padding-inline: 8px;
+    --item-padding-block: 6px;
+    --nav-panel-padding-inline: calc(var(--panel-padding) - var(--item-padding-inline));
     --ui-radius: 0.625rem;
     --panel-radius: 0.875rem;
     scroll-padding-top: calc(var(--site-header-height) + 1rem);
   }
 
+  @supports (padding: round(nearest, 13px, 2px)) {
+    html {
+      --site-gutter: round(nearest, clamp(16px, 2.5vw, 32px), 2px);
+      --page-gap: round(nearest, clamp(14px, 12px + 0.5vw, 20px), 2px);
+      --page-section-gap: round(nearest, clamp(24px, 18px + 1.5vw, 40px), 2px);
+      --panel-padding: round(nearest, clamp(12px, 10px + 0.35vw, 16px), 2px);
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--blog-link);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
 }
 
 @layer components {
   .site-wrap {
-    @apply mx-auto max-w-[96rem];
-    padding-inline: var(--site-gutter);
+    @apply w-full max-w-[96rem] justify-self-center;
+    padding: 24px;
   }
 
   .site-header {
-    @apply sticky top-0 z-30 border-b border-blog-border bg-blog-header text-blog-text;
+    @apply sticky top-0 z-30 bg-blog-header text-blog-text;
+    --header-control-size: 44px;
+    --header-gutter: calc((var(--site-header-height) - var(--header-control-size)) / 2);
     height: var(--site-header-height);
+    box-shadow: inset 0 -1px var(--blog-border);
+  }
+
+  .site-header-inner {
+    @apply relative flex h-full items-center justify-between gap-3;
+    padding-inline: var(--header-gutter);
   }
 
   @supports (backdrop-filter: blur(12px)) {
@@ -54,39 +78,49 @@
   }
 
   .site-brand {
-    @apply flex min-w-0 items-center gap-2 text-sm font-semibold text-blog-heading sm:gap-3 sm:text-base;
+    @apply flex min-w-0 items-center gap-2.5 font-sans font-semibold text-blog-heading;
+    font-size: clamp(0.875rem, 0.82rem + 0.28vw, 1rem);
+    line-height: 1.4;
+    min-block-size: var(--header-control-size);
     border-radius: var(--ui-radius);
   }
 
   .site-brand-mark {
-    @apply grid size-8 shrink-0 place-items-center text-blog-link sm:size-9;
+    @apply grid size-9 shrink-0 place-items-center text-blog-link;
     background: var(--blog-accent-surface);
     border-radius: var(--ui-radius);
   }
 
   .site-layout {
-    @apply grid md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)];
+    @apply grid xl:grid-cols-[200px_minmax(0,1fr)];
     min-height: calc(100dvh - var(--site-header-height));
     column-gap: var(--site-gutter);
   }
 
   .site-sidebar {
-    @apply sticky hidden self-start md:block;
+    @apply sticky hidden self-start xl:block;
     top: calc(var(--site-header-height) + 1.5rem);
     max-height: calc(100dvh - var(--site-header-height) - 3rem);
-    margin-block: 1.5rem;
   }
 
   .page-frame {
-    @apply mx-auto w-full max-w-[46rem] py-9 sm:py-14;
+    @apply w-full max-w-[46rem];
+    padding-block: var(--page-section-gap) calc(2 * var(--page-section-gap));
   }
 
   .page-frame-with-outline {
-    @apply xl:grid xl:max-w-[66rem] xl:grid-cols-[minmax(0,44rem)_minmax(0,14rem)] xl:justify-center xl:gap-8 2xl:gap-12;
+    @apply md:grid md:max-w-[66rem] md:justify-center;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: minmax(0, 44rem) minmax(0, clamp(12rem, 25vw, 15rem));
+    column-gap: 20px;
+    column-gap: round(nearest, clamp(20px, 6.25vw - 56px, 48px), 2px);
   }
 
   .page-heading {
-    @apply mb-7 border-b border-blog-border pb-6 sm:mb-9 sm:pb-8;
+    @apply border-b border-blog-border;
+    margin-block-end: var(--page-section-gap);
+    padding-block-end: var(--page-section-gap);
   }
 
   .page-title {
@@ -100,24 +134,32 @@
   }
 
   .surface-panel {
-    @apply min-w-0 border border-blog-border bg-blog-canvas p-3 text-blog-text;
+    @apply min-w-0 border border-blog-border bg-blog-canvas text-blog-text;
+    padding: var(--panel-padding);
     border-radius: var(--panel-radius);
+  }
+
+  .nav-panel {
+    /* The link rows already contribute to the visible inset. */
+    padding-block: calc(var(--panel-padding) - var(--item-padding-block));
+    padding-inline: var(--nav-panel-padding-inline);
   }
 
   .popup-panel {
     @apply absolute top-full z-10 mt-2;
-    inset-inline-end: var(--site-gutter);
-    width: min(19rem, calc(100% - 2 * var(--site-gutter)));
+    inset-inline-end: var(--header-gutter);
+    width: min(19rem, calc(100% - 2 * var(--header-gutter)));
     max-height: calc(100dvh - var(--site-header-height) - 1.5rem);
     box-shadow: 0 2px 5px rgb(0 0 0 / 8%), 0 12px 32px rgb(0 0 0 / 15%);
   }
 
   .popup-panel-start {
-    inset-inline: var(--site-gutter) auto;
+    inset-inline: var(--header-gutter) auto;
   }
 
   .ui-control {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 border border-blog-border bg-blog-canvas px-3 text-sm font-medium text-blog-text;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 border border-blog-border bg-blog-canvas text-sm font-medium text-blog-text;
+    padding-inline: var(--control-padding-inline);
     border-radius: var(--ui-radius);
   }
 
@@ -135,22 +177,24 @@
   }
 
   .header-trigger {
-    @apply min-h-11 gap-1.5 px-2 sm:gap-2 sm:px-3;
+    @apply p-0;
+    inline-size: var(--header-control-size);
+    block-size: var(--header-control-size);
   }
 
-  @media (max-width: 24rem) {
-    .header-trigger > svg:last-child {
-      display: none;
-    }
+  .header-trigger > svg {
+    @apply size-5;
   }
 
   .ui-select {
-    @apply block w-full cursor-pointer appearance-none pe-9;
+    @apply block w-full cursor-pointer appearance-none;
+    padding-inline-end: calc(2 * var(--control-padding-inline) + 0.75rem);
     border-color: var(--blog-control-border);
   }
 
   .ui-select-icon {
-    @apply pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-blog-muted;
+    @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-blog-muted;
+    inset-inline-end: var(--control-padding-inline);
   }
 
   .ui-switch-track {
@@ -194,7 +238,7 @@
   @media (forced-colors: active) {
     .ui-select {
       appearance: auto;
-      padding-inline-end: 0.75rem;
+      padding-inline-end: var(--control-padding-inline);
     }
 
     .ui-select-icon {
@@ -224,17 +268,23 @@
 
   .directory-link,
   .outline-link {
-    @apply block wrap-anywhere;
+    @apply wrap-anywhere;
+    padding-block: var(--item-padding-block);
+    padding-inline: var(--item-padding-inline);
     border-radius: var(--ui-radius);
   }
 
   .directory-link {
-    @apply relative min-h-9 px-3 py-2;
+    @apply relative block min-h-9;
   }
 
   .directory-link:hover,
   .outline-link:hover {
     @apply bg-blog-surface text-blog-link;
+  }
+
+  :is(.directory-link, .outline-link):focus-visible {
+    outline-offset: -2px;
   }
 
   .directory-link[aria-current="page"] {
@@ -250,7 +300,7 @@
   }
 
   .outline-link {
-    @apply px-2 py-1.5;
+    @apply flex items-start gap-2;
   }
 
   .post-list-link {
@@ -272,19 +322,31 @@
   }
 
   .markdown {
-    @apply space-y-4 leading-relaxed wrap-anywhere;
+    @apply leading-relaxed wrap-anywhere;
+  }
+
+  .markdown > * + * {
+    margin-block-start: var(--page-gap);
+  }
+
+  .markdown > :where(h1, h2, h3, h4, h5, h6):not(:first-child) {
+    margin-block-start: var(--page-section-gap);
+  }
+
+  .markdown > :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol) {
+    margin-block-start: 12px;
   }
 
   .markdown :where(h2, h3, h4, h5, h6) {
-    @apply mt-6 font-semibold text-blog-heading;
+    @apply font-semibold text-blog-heading;
   }
 
   .markdown h2 {
     @apply text-xl;
   }
 
-  .markdown :where(h2[id], h3[id]) {
-    @apply max-xl:scroll-mt-12;
+  .markdown :where(h2, h3, h4, h5, h6)[id] {
+    @apply max-md:scroll-mt-14;
   }
 
   .markdown a {
@@ -300,7 +362,8 @@
   }
 
   .markdown pre {
-    @apply overflow-x-auto border border-blog-border bg-blog-surface p-4 text-sm;
+    @apply overflow-x-auto border border-blog-border bg-blog-surface text-sm;
+    padding: var(--panel-padding);
     border-radius: var(--panel-radius);
   }
 
@@ -309,7 +372,9 @@
   }
 
   .markdown blockquote {
-    @apply border-s-2 border-blog-link bg-blog-surface px-4 py-2 text-blog-muted;
+    @apply border-s-2 border-blog-link bg-blog-surface text-blog-muted;
+    padding-block: var(--item-padding-block);
+    padding-inline: var(--panel-padding);
     border-start-end-radius: var(--ui-radius);
     border-end-end-radius: var(--ui-radius);
   }
@@ -329,7 +394,9 @@
   }
 
   .markdown-table :where(th, td) {
-    @apply min-w-24 border-r border-b border-blog-border px-3 py-2 align-top;
+    @apply min-w-24 border-r border-b border-blog-border align-top;
+    padding-block: var(--item-padding-block);
+    padding-inline: var(--item-padding-inline);
   }
 
   .markdown-table :where(th, td):last-child {
@@ -353,7 +420,8 @@
   }
 
   .markdown .footnotes {
-    @apply mt-8 border-t border-blog-border pt-4 text-sm text-blog-muted;
+    @apply border-t border-blog-border pt-4 text-sm text-blog-muted;
+    margin-block-start: var(--page-section-gap);
   }
 
   .markdown .footnotes > ol {

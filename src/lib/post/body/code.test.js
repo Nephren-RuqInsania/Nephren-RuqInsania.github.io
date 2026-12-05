@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { highlightCode } from './code-highlight.js'
+import { highlightCode } from './code.js'
 
 test('code blocks with a language alias receive both GitHub syntax palettes', async () => {
   const [line] = await highlightCode(['const title = "blog"'], 'extra language-js')

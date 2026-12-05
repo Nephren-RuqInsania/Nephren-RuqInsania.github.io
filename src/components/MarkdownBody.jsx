@@ -1,6 +1,6 @@
 import Markdown, { defaultUrlTransform } from 'react-markdown'
-import { markdownSyntaxPlugins, remarkArticleAnchors } from '@/lib/article-headings'
-import { validatePostAssetUrl } from '@/lib/post-assets'
+import { markdownSyntaxPlugins } from '@/lib/markdown'
+import { remarkArticleAnchors, validatePostAssetUrl } from '@/lib/post'
 import NumberedCodeBlock from './NumberedCodeBlock'
 
 const markdownComponents = {

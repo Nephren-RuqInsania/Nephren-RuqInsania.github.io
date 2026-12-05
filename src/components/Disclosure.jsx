@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Icon from './Icon'
 
-export default function Disclosure({ children, className = '', icon, label, name, summaryClassName = '' }) {
+export default function Disclosure({ children, className = '', icon, iconOnly = false, label, name, summaryClassName = '' }) {
   const details = useRef(null)
 
   useEffect(() => {
@@ -33,10 +33,15 @@ export default function Disclosure({ children, className = '', icon, label, name
 
   return (
     <details ref={details} name={name} className={`group ${className}`} onClickCapture={handleClick} onKeyDown={handleKeyDown}>
-      <summary className={`ui-control disclosure-summary ${summaryClassName}`}>
+      <summary className={`ui-control disclosure-summary ${summaryClassName}`}
+        aria-label={iconOnly ? label : undefined} title={iconOnly ? label : undefined}>
         {icon && <Icon name={icon} />}
-        <span>{label}</span>
-        <Icon name="chevron" className="text-blog-muted group-open:rotate-180 motion-safe:transition-transform" />
+        {!iconOnly && (
+          <>
+            <span>{label}</span>
+            <Icon name="chevron" className="text-blog-muted group-open:rotate-180 motion-safe:transition-transform" />
+          </>
+        )}
       </summary>
       {children}
     </details>

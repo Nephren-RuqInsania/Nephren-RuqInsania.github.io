@@ -23,16 +23,18 @@ test('a column puts sequenced posts first, then sorts ties by newest date and sl
       ['one-b.md', 'sequence: 1\ndate: 2026-11-02\n'],
       ['one-a.md', 'sequence: 1\ndate: 2026-11-02\n'],
       ['zero/index.md', 'sequence: 0\n'],
+      ['hidden.md', 'visible: false\n'],
     ]) {
       await writeFile(path.join(posts, file), `---\ntitle: Example\n${fields}---\n`)
     }
 
     process.chdir(directory)
-    const { getColumns } = await import('./content.js')
+    const { getColumns } = await import('./index.js')
     const [notes] = await getColumns()
     assert.deepEqual(notes.posts.map(({ slug }) => slug), [
       'zero', 'one-a', 'one-b', 'one-older', 'two', 'newest', 'older', 'undated',
     ])
+    assert.ok(notes.posts.every(({ visible }) => visible))
   } finally {
     process.chdir(originalDirectory)
     await rm(directory, { recursive: true, force: true })

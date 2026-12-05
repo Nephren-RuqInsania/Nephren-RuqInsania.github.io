@@ -2,17 +2,9 @@ import { toString } from 'mdast-util-to-string'
 import { defaultUrlTransform } from 'react-markdown'
 import remarkParse from 'remark-parse'
 import { unified } from 'unified'
-import { parseThemeMetadata } from '../themes/theme-metadata.js'
+import { FieldReject } from './errors.js'
 
 const contactParser = unified().use(remarkParse)
-
-function readOptionalText(value, field, file) {
-  if (value == null) return ''
-  if (typeof value !== 'string') {
-    throw new Error(`${file}: ${field} must be text`)
-  }
-  return value.trim()
-}
 
 function* inlineLinks(node, source) {
   if (node.type === 'link') {
@@ -26,7 +18,7 @@ function* inlineLinks(node, source) {
   }
 }
 
-function parseContact(source) {
+export function parseContact(source) {
   if (!source) return []
   if (!source.includes('[')) return [{ text: source }]
 
@@ -47,18 +39,23 @@ function parseContact(source) {
   return parts
 }
 
-export function parsePostMetadata(data, file) {
-  const author = readOptionalText(data.author, 'author', file)
-  const contactUs = readOptionalText(data['contact-us'], 'contact-us', file)
-  const { sequence } = data
-  if (sequence !== undefined && (!Number.isSafeInteger(sequence) || sequence < 0)) {
-    throw new Error(`${file}: sequence must be a non-negative integer`)
-  }
-
+export function inlineLinksType() {
   return {
-    ...parseThemeMetadata(data, file),
-    author,
-    contactUs: parseContact(contactUs),
-    sequence: sequence ?? null,
+    accepts: { kind: 'text', syntax: 'inline-links' },
+    docs: {
+      allowed: '字符串；仅解析内联 Markdown 链接',
+      normalize: 'trim()，解析为文本或链接片段数组',
+      reject: '非字符串',
+    },
+    format(raw) {
+      return typeof raw === 'string' ? null : 'must be text'
+    },
+    parse(raw) {
+      if (typeof raw !== 'string') throw new FieldReject('must be text')
+      return parseContact(raw.trim())
+    },
+    finalize(value) {
+      return value
+    },
   }
 }

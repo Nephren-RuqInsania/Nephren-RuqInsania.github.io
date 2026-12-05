@@ -1,6 +1,6 @@
 import { access, copyFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
-import { getColumns, markdownDirectory } from '../src/lib/content.js'
+import { getColumns, markdownDirectory } from '../src/lib/content/index.js'
 
 const exportDirectory = 'out'
 await access(path.join(exportDirectory, 'index.html'))
