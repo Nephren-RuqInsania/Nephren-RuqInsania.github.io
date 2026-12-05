@@ -7,7 +7,7 @@
 
 ## 附件导出
 
-脚本复用 [`src/lib/content.js`](../src/lib/content.js) 的内容索引，将目录式文章的附件复制到对应 HTML 旁边：
+脚本复用 [`src/lib/content/index.js`](../src/lib/content/index.js) 的内容索引，将目录式文章的附件复制到对应 HTML 旁边：
 
 ```text
 markdown-blog/<专栏>/posts/<文章>/assets/<文件>
@@ -16,4 +16,4 @@ markdown-blog/<专栏>/posts/<文章>/assets/<文件>
 
 导出保留相对路径，递归复制 `assets/` 中的非隐藏文件，即使正文没有引用也会公开。脚本会先确认 `out/index.html` 存在，并在复制某篇文章的附件前确认该文章的 `index.html` 已生成。
 
-正文引用由 [`src/lib/post-assets.js`](../src/lib/post-assets.js) 在页面渲染时校验；附件脚本只复制文件，不会把 `.proto` 或其他源文件转换为高亮页面。`npm run preview` 和 GitHub Pages 使用的是同一结构的 `out/`；需要同时验证正文和附件时，请使用完整的 `npm run build`。
+正文引用由 [`src/lib/post/body/assets.js`](../src/lib/post/body/assets.js) 在页面渲染时校验；附件脚本只复制文件，不会把 `.proto` 或其他源文件转换为高亮页面。`npm run preview` 和 GitHub Pages 使用的是同一结构的 `out/`；需要同时验证正文和附件时，请使用完整的 `npm run build`。

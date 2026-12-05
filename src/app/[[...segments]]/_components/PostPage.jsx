@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Icon from '@/components/Icon'
 import MarkdownBody from '@/components/MarkdownBody'
-import { getArticleHeadings } from '@/lib/article-headings'
+import { getArticleHeadings } from '@/lib/post'
 import { DesktopArticleOutline, MobileArticleOutline } from './ArticleOutline'
 import styles from './article.module.css'
 

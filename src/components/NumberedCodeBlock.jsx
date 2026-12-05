@@ -1,5 +1,5 @@
 import { cloneElement, Fragment, isValidElement } from 'react'
-import { highlightCode } from '@/lib/code-highlight'
+import { highlightCode } from '@/lib/post'
 import styles from './numbered-code.module.css'
 
 export default async function NumberedCodeBlock({ node, children, className, ...props }) {
