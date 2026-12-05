@@ -3,7 +3,6 @@ title: 分布式系统概念导读与语义辨析
 author: NephrenRuqInsania
 contact-us: "1582160745@qq.com"
 date: "2026-12-02"
-theme: default
 summary: 这里没有如何设计实现具体架构的方法.
 ---
 
