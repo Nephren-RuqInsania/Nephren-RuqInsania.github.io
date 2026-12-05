@@ -17,6 +17,10 @@ export default function SiteHeader({ title, columns }) {
             <span className="truncate">{title}</span>
           </Link>
         </div>
+        <a className="ui-control header-trigger shrink-0" href="https://github.com/Nephren-RuqInsania/Nephren-RuqInsania.github.io"
+          aria-label="GitHub 仓库" title="GitHub 仓库">
+          <Icon name="github" />
+        </a>
         <Disclosure label="外观" icon="palette" iconOnly name="site-panel" className="shrink-0" summaryClassName="header-trigger">
           <AppearanceSettings className="surface-panel popup-panel scroll-pane" />
         </Disclosure>
