@@ -11,7 +11,8 @@ export default async function RootLayout({ children }) {
   }))
 
   return (
-    <html lang="zh-CN" data-follow-theme={defaultAppearance.follow} data-selected-theme={defaultAppearance.theme} suppressHydrationWarning>
+    <html lang="zh-CN" data-follow-theme={defaultAppearance.follow} data-selected-theme={defaultAppearance.theme}
+      data-code-theme={defaultAppearance.codeTheme} suppressHydrationWarning>
       <head>
         <script id="blog-appearance" dangerouslySetInnerHTML={{ __html: appearanceInit }} />
       </head>

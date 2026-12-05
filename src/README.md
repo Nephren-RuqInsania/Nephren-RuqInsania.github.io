@@ -45,13 +45,13 @@ message Greeting {
 
 [`lib/post/body/code.js`](lib/post/body/code.js) 在构建时用 Shiki 生成 GitHub Light / Dark 两套颜色。[`NumberedCodeBlock.jsx`](components/NumberedCodeBlock.jsx) 保留行号、缩进和空行；未标注或不支持的语言以纯文本显示，行号仍保留。两套配色支持相同的 [Shiki 语言和别名](https://shiki.style/languages)。
 
-VitePress Light 和 Rust Book 使用 GitHub Light，Starlight Dark 使用 GitHub Dark。代码块跟随当前生效的站点主题，不单独设置。切换配色只需要 CSS，高亮引擎不会发送到浏览器。
+右上角调色盘里的「代码块主题」可独立选择 GitHub Light 或 GitHub Dark。默认跟随站点主题：VitePress Light 和 Rust Book 使用 GitHub Light，Starlight Dark 使用 GitHub Dark。切换配色只需要 CSS，高亮引擎不会发送到浏览器。
 
 高亮仅用于文章代码块，不影响行内代码，也不会读取 `.proto` 等附件并将其嵌入正文。
 
 ## 主题与偏好
 
-- [`themes/theme-registry.js`](themes/theme-registry.js) 定义主题 ID、显示名称和下拉分组。[`themes/palettes.css`](themes/palettes.css) 定义各主题的全站配色、`color-scheme` 和代码块背景等变量。代码高亮的深浅由 CSS `color-scheme` 决定，而不是下拉分组或系统设置。
+- [`themes/theme-registry.js`](themes/theme-registry.js) 定义站点主题 ID、显示名称和下拉分组。[`themes/palettes.css`](themes/palettes.css) 定义全站配色和 `color-scheme`。代码块默认继承站点的 `color-scheme`，显式选择代码块主题时只覆盖代码块本身。
 - [`themes/theme-metadata.js`](themes/theme-metadata.js) 解析文章相对专栏的推荐主题继承。`theme` 字段本身的校验在元数据注册表，文件头字段和示例见[博客写作指南](https://github.com/Nephren-RuqInsania/Nephren-RuqInsania.github.io/blob/markdown-blog/markdown-blog/README.md)。
 - [`themes/appearance.js`](themes/appearance.js) 提供默认偏好和首屏恢复脚本。初始开启跟随，备用主题为 VitePress Light；关闭跟随后，全站使用访客所选主题。访客的设置保存在浏览器中，页面推荐不会改写它。
 

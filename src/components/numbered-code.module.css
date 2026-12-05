@@ -1,10 +1,17 @@
 .block {
-  background-color: var(--blog-code-canvas);
-  color: var(--blog-code-text);
+  background-color: light-dark(#fff, #24292e);
+  color: light-dark(#24292e, #e1e4e8);
+}
+
+:root[data-code-theme="light"] .block {
+  color-scheme: light;
+}
+
+:root[data-code-theme="dark"] .block {
+  color-scheme: dark;
 }
 
 .token {
-  /* The active blog palette already sets color-scheme. */
   color: light-dark(var(--shiki-light, currentColor), var(--shiki-dark, currentColor));
 }
 
@@ -23,7 +30,7 @@
 }
 
 .lineStart::before {
-  color: var(--blog-code-muted);
+  color: light-dark(#586069, #959da5);
   content: attr(data-line);
   position: absolute;
   inset-inline-end: 1em;
