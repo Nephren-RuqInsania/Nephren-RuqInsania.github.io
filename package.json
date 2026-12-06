@@ -9,7 +9,7 @@
     "test": "node --test",
     "build": "next build",
     "postbuild": "node scripts/export-post-assets.mjs",
-    "preview": "test -s out/index.html && python3 -m http.server --bind \"${PREVIEW_HOST:-127.0.0.1}\" --directory out 4173"
+    "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",
