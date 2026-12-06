@@ -4,7 +4,7 @@
 
 ## 本地构建与预览
 
-使用 **Node.js 24**；静态预览还需要 **Python 3**。[Dev Container](../.devcontainer/devcontainer.json) 配置了预览端口 `4173`。`main` 包含正式博客内容；`dev/site` 可以使用 `markdown-blog/` 下的本地样例构建，预览时打开 `/layout-preview/long-reading-preview/` 检查文章页。
+使用 **Node.js 24** 构建和预览。[Dev Container](../.devcontainer/devcontainer.json) 配置了预览端口 `4173`。`main` 包含正式博客内容；`dev/site` 可以使用 `markdown-blog/` 下的本地样例构建，预览时打开 `/layout-preview/long-reading-preview/` 检查文章页。
 
 在仓库根目录运行：
 
@@ -15,14 +15,14 @@ npm run build
 npm run preview
 ```
 
-| 命令 | 作用 |
-| --- | --- |
-| `npm ci` | 按锁文件安装依赖，不更新锁文件。首次检出、换环境或锁文件变更后运行。 |
-| `npm test` | 检查标题锚点、代码高亮、主题元数据和偏好恢复，不检查浏览器布局和配色。 |
-| `npm run build` | 生成静态页面和代码高亮，再通过 `postbuild` 把文章附件复制到 `out/`。直接运行 `next build` 会跳过附件导出。 |
-| `npm run preview` | 检查 `out/index.html` 后启动静态服务，不会重新构建或热更新。 |
+| 命令              | 作用                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm ci`          | 按锁文件安装依赖，不更新锁文件。首次检出、换环境或锁文件变更后运行。                                         |
+| `npm test`        | 检查标题锚点、代码高亮、主题元数据和偏好恢复，不检查浏览器布局和配色。                                       |
+| `npm run build`   | 生成静态页面和代码高亮，再通过 `postbuild` 把文章附件复制到 `out/`。直接运行 `next build` 会跳过附件导出。   |
+| `npm run preview` | 检查 `out/index.html` 后，用 [Node.js 预览脚本](../scripts/preview.mjs) 启动静态服务，不会重新构建或热更新。 |
 
-打开 <http://localhost:4173/>，或在 VS Code 的 **端口** 面板打开转发地址。修改内容或样式后重新构建，再刷新浏览器。按 `Ctrl+C` 停止预览。
+打开 <http://127.0.0.1:4173/>，或在 VS Code 的 **端口** 面板打开转发地址。修改内容或样式后重新构建，再刷新浏览器。按 `Ctrl+C` 停止预览。
 
 预览默认监听 `127.0.0.1:4173`。独立 Docker 容器需要端口映射时，在容器内运行 `PREVIEW_HOST=0.0.0.0 npm run preview`，宿主机使用 `-p 127.0.0.1:4173:4173` 将访问限制在本机。
 
